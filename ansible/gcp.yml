@@ -1,0 +1,5 @@
+plugin: gcp_compute
+projects:
+  - citi-oc-poc
+auth_kind: serviceaccount
+service_account_file: ~/.config/gcloud/ansible-gcp.json

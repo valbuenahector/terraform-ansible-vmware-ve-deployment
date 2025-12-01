@@ -1,0 +1,16 @@
+---
+- hosts: vadc
+  become: true
+  gather_facts: False
+  tasks:
+    - debug:
+        msg: "cis"
+      delegate_to: localhost
+#
+- hosts: vgslb
+  become: true
+  gather_facts: False
+  tasks:
+    - debug:
+        msg: "gtm"
+      delegate_to: localhost

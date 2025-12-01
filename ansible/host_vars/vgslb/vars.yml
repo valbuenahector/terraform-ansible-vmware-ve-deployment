@@ -1,0 +1,73 @@
+ansible_host: "192.168.20.54"
+device:
+  hostname: "gtm-01-staging.vin-lab.com"
+  password: "{{vault_bigip_password}}"
+  admin_user: "{{vault_adminUser}}"
+  admin_pass: "{{vault_adminPass}}"
+  management:
+    ip: "192.168.20.54"
+    gw: "192.168.20.254"
+    ipmask: '192.168.20.248/24'
+  do:
+    devices:
+      - template: "bigip_ha_ve_vmware"
+        hostname: "gtm-01-dev.vin-lab.com"
+        dsc:
+          primary:
+            host: "gtm-01-dev.vin-lab.com"
+            ip: "192.168.20.248"
+          secondary:
+            host: "gtm-02-dev.vin-lab.com"
+            ip: "192.168.20.249"
+        licenseKey:
+        network:
+          vlans:
+            external:
+              tag: 2
+              interface: "1.1"
+              selfipnf: "192.168.1.248/24"
+              selfipf: "192.168.1.250/24"
+              tagging: "{{'false'}}"
+            server:
+              tag: 4
+              interface: "1.2"
+              selfipnf: "192.168.3.248/24"
+              selfipf: "192.168.3.250/24"
+              tagging: "{{'true'}}"
+            internal:
+              tag: 1
+              interface: "1.3"
+              selfipnf: "192.168.2.248/24"
+              selfipf: "192.168.2.250/24"
+              tagging: "{{'false'}}"
+            virtuals:
+              tag: 10
+              interface: "1.2"
+              selfipnf: "192.168.10.248/24"
+              selfipf: "192.168.10.250/24"
+              tagging: "{{'true'}}"
+            ha:
+              tag: 40
+              interface: "1.2"
+              selfipnf: "192.168.4.248/24"
+              tagging: "{{'true'}}"
+          routes:
+            default:
+              gateway: "192.168.1.1"
+            internal:
+              network: "192.0.0.0/8"
+              gateway: "192.168.1.254"
+        dns:
+          servers: "[\"192.168.2.251\",\"8.8.8.8\"]"
+          search: "[\"vin-lab.com\"]"
+        ntp:
+          servers: "[\"0.pool.ntp.org\",\"1.pool.ntp.org\"]"
+          timezone: "EST"
+        # none,minimal,nominal,dedicated
+        provisioning:
+          avr: "none"
+          ltm: "none"
+          asm: "none"
+          apm: "none"
+          afm: "none"
+          gtm: "nominal"

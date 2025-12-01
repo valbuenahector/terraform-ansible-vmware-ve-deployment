@@ -1,0 +1,34 @@
+- hosts: cis
+  become: true
+  vars:
+    admin_username: "{{vault_adminUser}}"
+    admin_password: "{{vault_adminPass}}"
+    doList: "{{ lookup('vars', 'context.do.devices', default=device.do.devices)}}"
+    as3List: "{{ lookup('vars', 'context.as3.apps', default=device.as3.apps)}}"
+    doFilePath: "{{ inventory_dir }}/host_vars/{{ inventory_hostname }}/do.json"
+    as3FilePath: "{{ inventory_dir }}/host_vars/{{ inventory_hostname }}/as3.json"
+    uuid: "{{ inventory_hostname  | to_uuid }}"
+  tasks:
+  - name: Create DO File
+    template:
+      src: "bigip_ha_ve_vmware.j2"
+      dest: "{{doFilePath}}"
+      mode: 'preserve'
+    delegate_to: localhost
+    loop: "{{ doList }}"
+  - name: ATC POST DO
+    include_role:
+      name: f5devcentral.atc_deploy
+    vars:
+      provider:
+        server: "{{device.management.ip}}"
+        server_port: "443"
+        user: "{{device.admin_user}}"
+        password: "{{device.admin_pass}}"
+        validate_certs: "false"
+      atc_method: POST
+      #atc_declaration_url: https://testurl/as3.json
+      # AS3/Device/Telemetry is selected by looking at the class within the file
+      atc_declaration_file: "{{doFilePath}}"
+      atc_delay: 60
+      atc_retries: 20

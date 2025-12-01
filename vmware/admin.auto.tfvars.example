@@ -1,0 +1,260 @@
+# vcenter
+vsphere_user     = "svc-terraform@domain.com"
+vsphere_password = "pleaseUseVault123!!"
+vsphere_vcenter  = "ip address of vcenter"
+vsphere_datacenter = "mydatacenter"
+vsphere_cluster = "mycomputecluster"
+vm_datastore1 = "my datastore name"
+vm_datastore2 = "my datastore name"
+# vm options
+vm_template_bigip_name = "BIGIP-15.1.2-0.0.9.ALL2"
+# note vm_linked_clones should only be true for testing
+vm_linked_clones       = false
+# env
+dnsServerListEast = ["207.67.222.222", "8.8.8.8"]
+dnsServerListWest = ["207.67.222.222", "8.8.8.8"]
+# bigip
+bigip_admin_password = "pleaseUseVault123!!"
+bigip_root_password = "pleaseUseVault123!!"
+license1 = "xxx-xxx"
+license2 = "xxx-xxx"
+license3 = "xxx-xxx"
+license4 = "xxx-xxx"
+# networks
+# "Map of network configuration should match vmware network names"
+networks = {
+    east = {
+      network1 = "mgmt"
+      network2 = "external"
+      network3 = "internal"
+      network4 = "ha"
+    },
+    west = {
+      network1 = "mgmt"
+      network2 = "external"
+      network3 = "internal"
+      network4 = "ha"
+    }
+}
+# atc config
+atc_config = {
+    east = {
+      bigip-01 = {
+        # instance
+        name         = "cis-east"
+        domain       = "domain.com"
+        mgmtIp       = "192.168.20.54"
+        mgmt_netmask = "24"
+        mgmt_gw      = "192.168.20.254"
+        onboard_log  = "/var/log/startup-script.log"
+        # atc
+        initVersion = "1.1.0"
+        doVersion   = "1.15.0"
+        as3Version  = "3.22.1"
+        tsVersion   = "1.14.0"
+        cfVersion   = "1.5.0"
+        fastVersion = "1.4.0"
+        # none,minimal,nominal,dedicated
+        provisioning = <<EOF
+        "avr": "none",
+        "ltm": "nominal",
+        "asm": "none",
+        "apm": "none",
+        "afm": "none",
+        "gtm": "none"
+        EOF
+        # bigip onboarding
+        adminUserName = "admin"
+        dnsServer     = <<EOF
+        "208.67.222.222",
+        "8.8.8.8"
+        EOF
+        dnsSuffix     = "domain.com"
+        ntpServerList = <<EOF
+        "0.pool.ntp.org",
+        "1.pool.ntp.org",
+        "2.pool.ntp.org"
+        EOF
+        #
+        timeZone              = "EDT"
+        vlanExternalInterface = "1.1"
+        vlanExternalTagging   = "true"
+        vlanExternalTag       = "4094"
+        vlanExternalIp        = "192.168.1.54/24"
+        vlanInternalInterface = "1.2"
+        vlanInternalTagging   = "true"
+        vlanInternalTag       = "4093"
+        vlanInternalIp        = "192.168.2.54/24"
+        vlanHaInterface       = "1.3"
+        vlanHaTagging         = "true"
+        vlanHaTag             = "4092"
+        vlanHaIp              = "192.168.3.54/24"
+        externalGateway       = "192.168.1.254"
+        internalGateway       = "192.168.2.254"
+      }
+      bigip-02 = {
+        # instance
+        name         = "cis-east"
+        domain       = "domain.com"
+        mgmtIp       = "192.168.20.55"
+        mgmt_netmask = "24"
+        mgmt_gw      = "192.168.20.254"
+        onboard_log  = "/var/log/startup-script.log"
+        # atc
+        initVersion = "1.1.0"
+        doVersion   = "1.15.0"
+        as3Version  = "3.22.1"
+        tsVersion   = "1.14.0"
+        cfVersion   = "1.5.0"
+        fastVersion = "1.4.0"
+        # none,minimal,nominal,dedicated
+        provisioning = <<EOF
+        "avr": "none",
+        "ltm": "nominal",
+        "asm": "none",
+        "apm": "none",
+        "afm": "none",
+        "gtm": "none"
+        EOF
+        # bigip onboarding
+        adminUserName         = "admin"
+        dnsServer             = <<EOF
+        "208.67.222.222",
+        "8.8.8.8"
+        EOF
+        dnsSuffix             = "domain.com"
+        ntpServerList         = <<EOF
+        "0.pool.ntp.org",
+        "1.pool.ntp.org",
+        "2.pool.ntp.org"
+        EOF
+        timeZone              = "EDT"
+        vlanExternalInterface = "1.1"
+        vlanExternalTagging   = "true"
+        vlanExternalTag       = "4094"
+        vlanExternalIp        = "192.168.1.55/24"
+        vlanInternalInterface = "1.2"
+        vlanInternalTagging   = "true"
+        vlanInternalTag       = "4093"
+        vlanInternalIp        = "192.168.2.55/24"
+        vlanHaInterface       = "1.3"
+        vlanHaTagging         = "true"
+        vlanHaTag             = "4092"
+        vlanHaIp              = "192.168.3.55/24"
+        externalGateway       = "192.168.1.254"
+        internalGateway       = "192.168.2.254"
+      }
+    }
+    west = {
+      bigip-01 = {
+        # instance
+        name         = "cis-west"
+        domain       = "domain.com"
+        mgmtIp       = "192.168.20.56"
+        mgmt_netmask = "24"
+        mgmt_gw      = "192.168.20.254"
+        vm_template  = "BIGIP-15.1.2-0.0.9.ALL"
+        onboard_log  = "/var/log/startup-script.log"
+        # atc
+        initVersion = "1.1.0"
+        doVersion   = "1.15.0"
+        as3Version  = "3.22.1"
+        tsVersion   = "1.14.0"
+        cfVersion   = "1.5.0"
+        fastVersion = "1.4.0"
+        # none,minimal,nominal,dedicated
+        provisioning = <<EOF
+        "avr": "none",
+        "ltm": "nominal",
+        "asm": "none",
+        "apm": "none",
+        "afm": "none",
+        "gtm": "none"
+        EOF
+        # bigip onboarding
+        adminUserName         = "admin"
+        dnsServer             = <<EOF
+        "208.67.222.222",
+        "8.8.8.8"
+        EOF
+        dnsSuffix             = "domain.com"
+        ntpServerList         = <<EOF
+        "0.pool.ntp.org",
+        "1.pool.ntp.org",
+        "2.pool.ntp.org"
+        EOF
+        timeZone              = "EDT"
+        vlanExternalInterface = "1.1"
+        vlanExternalTagging   = "true"
+        vlanExternalTag       = "4094"
+        vlanExternalIp        = "192.168.1.56/24"
+        vlanInternalInterface = "1.2"
+        vlanInternalTagging   = "true"
+        vlanInternalTag       = "4093"
+        vlanInternalIp        = "192.168.2.56/24"
+        vlanHaInterface       = "1.3"
+        vlanHaTagging         = "true"
+        vlanHaTag             = "4092"
+        vlanHaIp              = "192.168.3.56/24"
+        externalGateway       = "192.168.1.254"
+        internalGateway       = "192.168.2.254"
+      }
+      bigip-02 = {
+        # instance
+        name         = "cis-west"
+        domain       = "domain.com"
+        mgmtIp       = "192.168.20.57"
+        mgmt_netmask = "24"
+        mgmt_gw      = "192.168.20.254"
+        datastore    = "synology_ssd"
+        vm_cpu       = "4"
+        vm_ram       = "6144"
+        disk         = 80
+        vm_template  = "BIGIP-15.1.2-0.0.9.ALL"
+        onboard_log  = "/var/log/startup-script.log"
+        # atc
+        initVersion = "1.1.0"
+        doVersion   = "1.15.0"
+        as3Version  = "3.22.1"
+        tsVersion   = "1.14.0"
+        cfVersion   = "1.5.0"
+        fastVersion = "1.4.0"
+        # none,minimal,nominal,dedicated
+        provisioning = <<EOF
+        "avr": "none",
+        "ltm": "nominal",
+        "asm": "none",
+        "apm": "none",
+        "afm": "none",
+        "gtm": "none"
+        EOF
+        # bigip onboarding
+        adminUserName         = "admin"
+        dnsServer             = <<EOF
+        "208.67.222.222",
+        "8.8.8.8"
+        EOF
+        dnsSuffix             = "domain.com"
+        ntpServerList         = <<EOF
+        "0.pool.ntp.org",
+        "1.pool.ntp.org",
+        "2.pool.ntp.org"
+        EOF
+        timeZone              = "EDT"
+        vlanExternalInterface = "1.1"
+        vlanExternalTagging   = "true"
+        vlanExternalTag       = "4094"
+        vlanExternalIp        = "192.168.1.57/24"
+        vlanInternalInterface = "1.2"
+        vlanInternalTagging   = "true"
+        vlanInternalTag       = "4093"
+        vlanInternalIp        = "192.168.2.57/24"
+        vlanHaInterface       = "1.3"
+        vlanHaTagging         = "true"
+        vlanHaTag             = "4092"
+        vlanHaIp              = "192.168.3.57/24"
+        externalGateway       = "192.168.1.254"
+        internalGateway       = "192.168.2.254"
+      }
+    }
+}
